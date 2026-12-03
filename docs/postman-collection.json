@@ -1,0 +1,555 @@
+{
+  "info": {
+    "name": "API Pembayaran Kost - Kelompok 10",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+    "description": "Urutan demo: jalankan dari atas ke bawah. Sebelum demo, jalankan php artisan kost:reset"
+  },
+  "variable": [
+    {
+      "key": "base_url",
+      "value": "http://localhost:8000"
+    }
+  ],
+  "item": [
+    {
+      "name": "1. Kamar",
+      "item": [
+        {
+          "name": "Daftar kamar",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/kamar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kamar"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Detail kamar VIP B1",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/kamar/B1",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kamar",
+                "B1"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Kamar tidak ada (404)",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/kamar/Z9",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "kamar",
+                "Z9"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "2. Penghuni",
+      "item": [
+        {
+          "name": "Daftar penghuni",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/penghuni",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penghuni"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Detail penghuni P001",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/penghuni/P001",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "penghuni",
+                "P001"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    },
+    {
+      "name": "3. Tagihan",
+      "item": [
+        {
+          "name": "Semua tagihan",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Tagihan belum lunas",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan?status=belum_lunas",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan"
+              ],
+              "query": [
+                {
+                  "key": "status",
+                  "value": "belum_lunas"
+                }
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Detail tagihan T004",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan/T004",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan",
+                "T004"
+              ]
+            },
+            "description": ""
+          }
+        },
+        {
+          "name": "Buat tagihan baru (P005, Desember 2026)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"penghuni_id\": \"P005\",\n  \"bulan\": 12,\n  \"tahun\": 2026\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Buat tagihan dobel (TagihanSudahAdaException)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"penghuni_id\": \"P005\",\n  \"bulan\": 12,\n  \"tahun\": 2026\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Penghuni tidak ada (404)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"penghuni_id\": \"P999\",\n  \"bulan\": 1,\n  \"tahun\": 2027\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "4. Bayar",
+      "item": [
+        {
+          "name": "Uang kurang (UangKurangException)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan/T005/bayar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan",
+                "T005",
+                "bayar"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis_bayar\": \"tunai\",\n  \"uang_diterima\": 500000,\n  \"tanggal_bayar\": \"2026-12-14\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bayar tunai telat 4 hari",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan/T005/bayar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan",
+                "T005",
+                "bayar"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis_bayar\": \"tunai\",\n  \"uang_diterima\": 850000,\n  \"tanggal_bayar\": \"2026-12-14\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bayar lagi (TagihanSudahLunasException)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan/T005/bayar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan",
+                "T005",
+                "bayar"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis_bayar\": \"tunai\",\n  \"uang_diterima\": 850000\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Bayar e-wallet tepat waktu",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan/T006/bayar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan",
+                "T006",
+                "bayar"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis_bayar\": \"ewallet\",\n  \"uang_diterima\": 858500,\n  \"tanggal_bayar\": \"2026-12-09\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        },
+        {
+          "name": "Input salah (validasi)",
+          "request": {
+            "method": "POST",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              },
+              {
+                "key": "Content-Type",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/tagihan/T004/bayar",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "tagihan",
+                "T004",
+                "bayar"
+              ]
+            },
+            "description": "",
+            "body": {
+              "mode": "raw",
+              "raw": "{\n  \"jenis_bayar\": \"kartu_kredit\"\n}",
+              "options": {
+                "raw": {
+                  "language": "json"
+                }
+              }
+            }
+          }
+        }
+      ]
+    },
+    {
+      "name": "5. Riwayat",
+      "item": [
+        {
+          "name": "Riwayat pembayaran",
+          "request": {
+            "method": "GET",
+            "header": [
+              {
+                "key": "Accept",
+                "value": "application/json"
+              }
+            ],
+            "url": {
+              "raw": "{{base_url}}/api/pembayaran",
+              "host": [
+                "{{base_url}}"
+              ],
+              "path": [
+                "api",
+                "pembayaran"
+              ]
+            },
+            "description": ""
+          }
+        }
+      ]
+    }
+  ]
+}

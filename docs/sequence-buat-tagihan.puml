@@ -1,0 +1,49 @@
+@startuml sequence-buat-tagihan
+' Sequence Diagram: membuat tagihan bulanan baru
+' Endpoint: POST /api/tagihan
+
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+autonumber
+
+actor "Admin Kost\n(Postman)" as Admin
+participant "TagihanController" as Ctrl
+participant "TagihanService" as Svc
+participant "PenghuniRepository" as PhRepo
+participant "KamarRepository" as KRepo
+participant "TagihanRepository" as TRepo
+participant "Kamar\n(Standar / VIP)" as Kmr
+
+Admin -> Ctrl : POST /api/tagihan\n{penghuni_id, bulan, tahun}
+Ctrl -> Ctrl : validate(input)
+Ctrl -> Svc : buatTagihan(penghuniId, bulan, tahun)
+
+Svc -> PhRepo : cariById(penghuniId)
+PhRepo --> Svc : Penghuni atau null
+alt penghuni tidak ada
+  Svc --> Admin : throw DataTidakDitemukanException\n(dibalas JSON 404)
+end
+
+Svc -> KRepo : cariById(nomorKamar)
+KRepo --> Svc : KamarStandar / KamarVip
+
+Svc -> TRepo : cariByPenghuniDanPeriode(...)
+TRepo --> Svc : Tagihan lama atau null
+alt sudah ada tagihan bulan itu
+  Svc --> Admin : throw TagihanSudahAdaException\n(dibalas JSON 422)
+end
+
+Svc -> Kmr : hargaPerBulan()
+note right of Kmr
+  Polymorphism:
+  Standar = harga dasar
+  VIP = harga dasar + AC
+end note
+Kmr --> Svc : jumlah
+
+Svc -> Svc : new Tagihan(...)\n(Tagihan membuat Periode sendiri)
+Svc -> TRepo : simpan(tagihan)
+Svc --> Ctrl : Tagihan
+Ctrl --> Admin : 201 JSON tagihan baru
+
+@enduml

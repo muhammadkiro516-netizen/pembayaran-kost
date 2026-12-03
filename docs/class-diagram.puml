@@ -1,0 +1,252 @@
+@startuml class-diagram
+' Class Diagram - API Sistem Manajemen Pembayaran Kost (Kelompok 10)
+' Cara buka: tempel isi file ini di https://www.plantuml.com/plantuml
+' atau pakai extension "PlantUML" di VS Code (Alt + D untuk preview)
+
+skinparam classAttributeIconSize 0
+skinparam packageStyle rectangle
+skinparam shadowing false
+skinparam linetype ortho
+skinparam nodesep 40
+skinparam ranksep 50
+hide empty members
+
+package "app/Http/Controllers" as PkgController {
+  abstract class Controller {
+    # berhasil(data, pesan, kodeHttp) : JsonResponse
+    # keArray(daftarObjek) : array
+  }
+  class KamarController {
+    - kamarRepo : KamarRepository
+    + index() : JsonResponse
+    + show(nomor) : JsonResponse
+  }
+  class PenghuniController {
+    - penghuniRepo : PenghuniRepository
+    + index() : JsonResponse
+    + show(id) : JsonResponse
+  }
+  class TagihanController {
+    - tagihanService : TagihanService
+    + index(request) : JsonResponse
+    + show(id) : JsonResponse
+    + store(request) : JsonResponse
+  }
+  class PembayaranController {
+    - pembayaranService : PembayaranService
+    + index() : JsonResponse
+    + bayar(request, id) : JsonResponse
+  }
+}
+
+package "app/Services" as PkgService {
+  class TagihanService {
+    - tagihanRepo : TagihanRepository
+    - penghuniRepo : PenghuniRepository
+    - kamarRepo : KamarRepository
+    + daftarTagihan(status) : array
+    + cariTagihan(id) : Tagihan
+    + buatTagihan(penghuniId, bulan, tahun) : Tagihan
+  }
+  class PembayaranService {
+    - tagihanRepo : TagihanRepository
+    - pembayaranRepo : PembayaranRepository
+    + bayar(tagihanId, jenisBayar, uangDiterima, tanggalBayar) : Pembayaran
+    + riwayat() : array
+  }
+}
+
+package "app/Repositories" as PkgRepo {
+  interface RepositoryInterface <<interface>> {
+    + semua() : array
+    + cariById(id) : ?object
+    + simpan(objek) : void
+  }
+  abstract class JsonRepository {
+    - folder : string
+    + __construct(folder = null)
+    # {abstract} namaFile() : string
+    # {abstract} keObjek(baris) : object
+    # buatIdBaru(awalan) : string
+    - bacaFile() : array
+    - tulisFile(semuaBaris) : void
+  }
+  class KamarRepository
+  class PenghuniRepository
+  class TagihanRepository {
+    + cariByStatus(status) : array
+    + cariByPenghuniDanPeriode(penghuniId, bulan, tahun) : ?Tagihan
+    + idBaru() : string
+  }
+  class PembayaranRepository {
+    + idBaru() : string
+  }
+}
+
+package "app/Models" as PkgModel {
+  abstract class Kamar {
+    # nomor : string
+    # lantai : int
+    # hargaDasar : int
+    + {abstract} hargaPerBulan() : int
+    + {abstract} tipe() : string
+    + {abstract} fasilitas() : array
+    + toArray() : array
+  }
+  class KamarStandar {
+    + hargaPerBulan() : int
+  }
+  class KamarVip {
+    + BIAYA_AC = 150000
+    + hargaPerBulan() : int
+  }
+  class Penghuni {
+    - id : string
+    - nama : string
+    - noHp : string
+    - nomorKamar : string
+    - tanggalMasuk : string
+    + toArray() : array
+  }
+  class Tagihan {
+    + DENDA_PER_HARI = 5000
+    - id : string
+    - penghuniId : string
+    - nomorKamar : string
+    - periode : Periode
+    - jumlah : int
+    - status : StatusTagihan
+    + hitungDenda(tanggalBayar) : int
+    + tandaiLunas() : void
+    + toArray() : array
+  }
+  class Periode {
+    + TANGGAL_JATUH_TEMPO = 10
+    - bulan : int
+    - tahun : int
+    + label() : string
+    + jatuhTempo() : DateTimeImmutable
+  }
+  class Pembayaran {
+    - id : string
+    - tagihanId : string
+    - jenisBayar : JenisBayar
+    - jumlahTagihan : int
+    - denda : int
+    - biayaAdmin : int
+    - uangDiterima : int
+    - tanggalBayar : string
+    + totalBayar() : int
+    + kembalian() : int
+    + toArray() : array
+  }
+}
+
+package "app/Enums" as PkgEnum {
+  enum StatusTagihan {
+    BelumLunas
+    Lunas
+    + label() : string
+    + bisaDibayar() : bool
+  }
+  enum JenisBayar {
+    Tunai
+    Transfer
+    Ewallet
+    + buatCaraBayar() : CaraBayar
+  }
+}
+
+package "app/CaraBayar + app/Interfaces" as PkgCaraBayar {
+  interface CaraBayar <<interface>> {
+    + nama() : string
+    + hitungBiayaAdmin(total) : int
+  }
+  class BayarTunai
+  class BayarTransfer {
+    + BIAYA_ADMIN = 2500
+  }
+  class BayarEwallet {
+    + PERSEN_ADMIN = 1
+    + ADMIN_MINIMAL = 1000
+  }
+}
+
+package "app/Exceptions" as PkgException {
+  abstract class KostException {
+    # data : array
+    # kodeHttp : int
+    + getData() : array
+    + getKodeHttp() : int
+    + render() : JsonResponse
+  }
+  class DataTidakDitemukanException {
+    - jenisData : string
+    - idDicari : string
+  }
+  class TagihanSudahLunasException {
+    - idTagihan : string
+    - periode : string
+  }
+  class TagihanSudahAdaException {
+    - idPenghuni : string
+    - periode : string
+    - idTagihanLama : string
+  }
+  class UangKurangException {
+    - totalHarusBayar : int
+    - uangDiterima : int
+    + getKekurangan() : int
+  }
+}
+
+' ===== Pewarisan (inheritance) =====
+Controller <|-- KamarController
+Controller <|-- PenghuniController
+Controller <|-- TagihanController
+Controller <|-- PembayaranController
+
+Kamar <|-- KamarStandar
+Kamar <|-- KamarVip
+
+RepositoryInterface <|.. JsonRepository
+JsonRepository <|-- KamarRepository
+JsonRepository <|-- PenghuniRepository
+JsonRepository <|-- TagihanRepository
+JsonRepository <|-- PembayaranRepository
+
+KostException <|-- DataTidakDitemukanException
+KostException <|-- TagihanSudahLunasException
+KostException <|-- TagihanSudahAdaException
+KostException <|-- UangKurangException
+
+' ===== Interface (implements) =====
+CaraBayar <|.. BayarTunai
+CaraBayar <|.. BayarTransfer
+CaraBayar <|.. BayarEwallet
+
+' ===== Komposisi =====
+Tagihan *-- "1" Periode : memiliki
+
+' ===== Asosiasi dan dependency injection =====
+KamarController --> KamarRepository
+PenghuniController --> PenghuniRepository
+TagihanController --> TagihanService
+PembayaranController --> PembayaranService
+
+TagihanService --> TagihanRepository
+TagihanService --> PenghuniRepository
+TagihanService --> KamarRepository
+PembayaranService --> TagihanRepository
+PembayaranService --> PembayaranRepository
+
+Tagihan --> StatusTagihan
+Pembayaran --> JenisBayar
+JenisBayar ..> CaraBayar : membuat
+
+KamarRepository ..> Kamar
+PenghuniRepository ..> Penghuni
+TagihanRepository ..> Tagihan
+PembayaranRepository ..> Pembayaran
+
+@enduml

@@ -1,0 +1,60 @@
+@startuml sequence-bayar-tagihan
+' Sequence Diagram: membayar tagihan
+' Endpoint: POST /api/tagihan/{id}/bayar
+
+skinparam shadowing false
+skinparam sequenceMessageAlign left
+autonumber
+
+actor "Admin Kost\n(Postman)" as Admin
+participant "PembayaranController" as Ctrl
+participant "PembayaranService" as Svc
+participant "TagihanRepository" as TRepo
+participant "Tagihan" as Tgh
+participant "JenisBayar\n(enum)" as Jenis
+participant "CaraBayar\n(interface)" as Cara
+participant "PembayaranRepository" as PRepo
+database "File JSON" as File
+
+Admin -> Ctrl : POST /api/tagihan/T004/bayar\n{jenis_bayar, uang_diterima, tanggal_bayar}
+Ctrl -> Ctrl : validate(input)
+
+alt input tidak valid
+  Ctrl --> Admin : 422 pesan validasi
+end
+
+Ctrl -> Svc : bayar(id, jenisBayar, uang, tanggal)
+Svc -> TRepo : cariById(id)
+TRepo -> File : baca tagihan.json
+File --> TRepo : data tagihan
+TRepo --> Svc : Tagihan atau null
+
+alt tagihan tidak ada
+  Svc --> Admin : throw DataTidakDitemukanException\n(dibalas JSON 404)
+else tagihan sudah lunas
+  Svc --> Admin : throw TagihanSudahLunasException\n(dibalas JSON 422)
+end
+
+Svc -> Tgh : hitungDenda(tanggalBayar)
+Tgh -> Tgh : periode.jatuhTempo()
+Tgh --> Svc : denda
+
+Svc -> Jenis : buatCaraBayar()
+Jenis --> Svc : objek CaraBayar
+Svc -> Cara : hitungBiayaAdmin(jumlah + denda)
+Cara --> Svc : biayaAdmin
+
+alt uang kurang dari total
+  Svc --> Admin : throw UangKurangException (dibalas JSON 422)\n{total_harus_bayar, uang_diterima, kekurangan}
+end
+
+Svc -> Tgh : tandaiLunas()
+Svc -> TRepo : simpan(tagihan)
+TRepo -> File : tulis tagihan.json
+Svc -> PRepo : idBaru()
+Svc -> PRepo : simpan(pembayaran)
+PRepo -> File : tulis pembayaran.json
+Svc --> Ctrl : Pembayaran
+Ctrl --> Admin : 201 JSON bukti pembayaran
+
+@enduml
