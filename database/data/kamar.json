@@ -1,0 +1,9 @@
+[
+    { "id": "A1", "tipe": "standar", "lantai": 1, "harga_dasar": 800000 },
+    { "id": "A2", "tipe": "standar", "lantai": 1, "harga_dasar": 800000 },
+    { "id": "A3", "tipe": "standar", "lantai": 1, "harga_dasar": 800000 },
+    { "id": "A4", "tipe": "standar", "lantai": 1, "harga_dasar": 850000 },
+    { "id": "B1", "tipe": "vip", "lantai": 2, "harga_dasar": 1100000 },
+    { "id": "B2", "tipe": "vip", "lantai": 2, "harga_dasar": 1100000 },
+    { "id": "B3", "tipe": "vip", "lantai": 2, "harga_dasar": 1200000 }
+]

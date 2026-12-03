@@ -1,0 +1,9 @@
+[
+    { "id": "T001", "penghuni_id": "P001", "nomor_kamar": "A1", "bulan": 11, "tahun": 2026, "jumlah": 800000, "status": "lunas" },
+    { "id": "T002", "penghuni_id": "P002", "nomor_kamar": "A2", "bulan": 11, "tahun": 2026, "jumlah": 800000, "status": "lunas" },
+    { "id": "T003", "penghuni_id": "P004", "nomor_kamar": "B1", "bulan": 11, "tahun": 2026, "jumlah": 1250000, "status": "lunas" },
+    { "id": "T004", "penghuni_id": "P001", "nomor_kamar": "A1", "bulan": 12, "tahun": 2026, "jumlah": 800000, "status": "belum_lunas" },
+    { "id": "T005", "penghuni_id": "P002", "nomor_kamar": "A2", "bulan": 12, "tahun": 2026, "jumlah": 800000, "status": "belum_lunas" },
+    { "id": "T006", "penghuni_id": "P003", "nomor_kamar": "A4", "bulan": 12, "tahun": 2026, "jumlah": 850000, "status": "belum_lunas" },
+    { "id": "T007", "penghuni_id": "P004", "nomor_kamar": "B1", "bulan": 12, "tahun": 2026, "jumlah": 1250000, "status": "belum_lunas" }
+]

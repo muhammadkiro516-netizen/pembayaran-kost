@@ -1,0 +1,7 @@
+[
+    { "id": "P001", "nama": "Rizky Pratama", "no_hp": "081234560001", "nomor_kamar": "A1", "tanggal_masuk": "2026-01-05" },
+    { "id": "P002", "nama": "Dinda Ayu Lestari", "no_hp": "081234560002", "nomor_kamar": "A2", "tanggal_masuk": "2026-03-12" },
+    { "id": "P003", "nama": "Bagas Saputra", "no_hp": "081234560003", "nomor_kamar": "A4", "tanggal_masuk": "2026-07-01" },
+    { "id": "P004", "nama": "Nadia Putri Anjani", "no_hp": "081234560004", "nomor_kamar": "B1", "tanggal_masuk": "2025-11-20" },
+    { "id": "P005", "nama": "Fikri Ramadhan", "no_hp": "081234560005", "nomor_kamar": "B3", "tanggal_masuk": "2026-09-15" }
+]

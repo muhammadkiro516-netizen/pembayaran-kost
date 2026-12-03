@@ -1,0 +1,5 @@
+[
+    { "id": "BYR001", "tagihan_id": "T001", "jenis_bayar": "tunai", "jumlah_tagihan": 800000, "denda": 0, "biaya_admin": 0, "total_bayar": 800000, "uang_diterima": 800000, "kembalian": 0, "tanggal_bayar": "2026-11-08" },
+    { "id": "BYR002", "tagihan_id": "T002", "jenis_bayar": "transfer", "jumlah_tagihan": 800000, "denda": 15000, "biaya_admin": 2500, "total_bayar": 817500, "uang_diterima": 817500, "kembalian": 0, "tanggal_bayar": "2026-11-13" },
+    { "id": "BYR003", "tagihan_id": "T003", "jenis_bayar": "ewallet", "jumlah_tagihan": 1250000, "denda": 0, "biaya_admin": 12500, "total_bayar": 1262500, "uang_diterima": 1262500, "kembalian": 0, "tanggal_bayar": "2026-11-02" }
+]
